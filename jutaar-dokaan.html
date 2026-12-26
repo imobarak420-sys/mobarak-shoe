@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>মোবারক শু হাউস — জুতার দোকান</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Archivo:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f1; --surface:#ffffff; --surface2:#eef1e8; --ink:#10160f; --muted:#5c665a;
+  --line:#dde3d4; --volt:#b8e62e; --volt-ink:#1c2b05; --dark:#0d130c; --dark2:#16200f;
+  --accent:#e85d1f; --good:#1d8a4e; --shadow:0 10px 30px rgba(16,22,15,.10);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0c110b; --surface:#161d14; --surface2:#1d271a; --ink:#eef3e6; --muted:#a7b39d;
+    --line:#2a3625; --shadow:0 10px 30px rgba(0,0,0,.45); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hind Siliguri",system-ui,sans-serif;font-size:16px;line-height:1.55;
+  padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 8px)}
+body.has-cart{padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 96px)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{line-height:1.2;margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px}
+@media(max-width:560px){
+  .logo small{display:none}
+  .logo b{font-size:16.5px;white-space:nowrap}
+  .logo-mark{width:40px;height:40px;font-size:21px}
+  .lang-btn{padding:0 11px}
+  .cart-btn{padding:0 12px;white-space:nowrap}
+}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-height:44px}
+.logo-mark{width:44px;height:44px;border-radius:13px;background:var(--dark);display:grid;place-items:center;font-size:24px;flex:none}
+.logo b{font-size:19px;display:block;line-height:1.15}
+.logo small{color:var(--muted);font-size:12.5px;display:block;line-height:1.2}
+.head-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.lang-btn{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--surface);font-weight:700}
+.cart-btn{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--dark);color:#fff;
+  font-weight:700;display:flex;align-items:center;gap:8px}
+@media (prefers-color-scheme: dark){.cart-btn{background:var(--volt);color:var(--volt-ink)}}
+.cart-count{background:var(--accent);color:#fff;min-width:24px;height:24px;border-radius:999px;
+  display:grid;place-items:center;font-size:13px;padding:0 6px;font-family:Archivo,sans-serif}
+
+/* hero */
+.hero{background:radial-gradient(900px 420px at 85% -10%,#3d5a16 0%,transparent 55%),
+  linear-gradient(135deg,var(--dark) 0%,var(--dark2) 100%);color:#f2f6e9;overflow:hidden}
+.hero-in{display:grid;gap:8px;padding-top:38px;padding-bottom:34px;position:relative}
+.hero .kick{display:inline-flex;align-items:center;gap:8px;background:rgba(184,230,46,.16);
+  color:var(--volt);border:1px solid rgba(184,230,46,.45);border-radius:999px;
+  padding:5px 13px;font-size:13.5px;font-weight:600;width:fit-content}
+.hero h1{font-size:clamp(34px,8vw,58px);font-weight:700;max-width:14ch}
+.hero h1 .hl{color:var(--volt)}
+.hero p{margin:0;color:#c9d4ba;max-width:52ch;font-size:17px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{min-height:50px;padding:0 24px;border-radius:999px;border:0;font-weight:700;font-size:16.5px;
+  display:inline-flex;align-items:center;gap:9px;text-decoration:none}
+.btn-volt{background:var(--volt);color:var(--volt-ink)}
+.btn-ghost{background:transparent;color:#f2f6e9;border:1.5px solid rgba(242,246,233,.45)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:20px;color:#c9d4ba;font-size:14.5px}
+.hero-stats b{color:#fff;font-family:Archivo,sans-serif}
+.hero-shoe{position:absolute;right:-6px;bottom:-26px;font-size:170px;transform:rotate(-14deg);
+  opacity:.9;pointer-events:none;filter:drop-shadow(0 24px 24px rgba(0,0,0,.45))}
+@media(max-width:640px){.hero-shoe{font-size:88px;right:2px;bottom:-8px;opacity:.5}}
+
+/* sections */
+section{padding:34px 0 6px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.sec-head h2{font-size:clamp(24px,5vw,32px)}
+.sec-head p{margin:4px 0 0;color:var(--muted)}
+.demo-note{background:var(--surface2);border:1px dashed var(--line);border-radius:12px;
+  padding:9px 14px;font-size:14px;color:var(--muted);margin-bottom:16px}
+
+/* filters */
+.toolbar{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--surface);font-weight:600;font-size:15.5px}
+.chip[aria-pressed="true"]{background:var(--dark);color:#fff;border-color:var(--dark)}
+@media (prefers-color-scheme: dark){.chip[aria-pressed="true"]{background:var(--volt);color:var(--volt-ink);border-color:var(--volt)}}
+.tool-row{display:flex;gap:10px;flex-wrap:wrap}
+.search{flex:1 1 220px;display:flex;align-items:center;gap:9px;background:var(--surface);
+  border:1.5px solid var(--line);border-radius:999px;padding:0 16px;min-height:48px}
+.search input{border:0;background:transparent;outline:none;width:100%;min-height:44px}
+.sort{min-height:48px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);
+  padding:0 16px;font-weight:600}
+
+/* products */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.tile{position:relative;aspect-ratio:4/3;display:grid;place-items:center;font-size:84px}
+@media(max-width:480px){.tile{font-size:64px}}
+.badge{position:absolute;top:10px;left:10px;background:var(--accent);color:#fff;font-size:12.5px;
+  font-weight:700;border-radius:999px;padding:3px 10px;font-family:Archivo,sans-serif}
+.badge-new{left:auto;right:10px;background:var(--volt);color:var(--volt-ink);font-family:"Hind Siliguri",sans-serif}
+.card-body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-cat{font-size:12.5px;color:var(--muted);font-weight:600}
+.card h3{font-size:17px}
+.price-row{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.price{font-size:21px;font-weight:700;font-family:Archivo,"Hind Siliguri",sans-serif}
+.old{color:var(--muted);text-decoration:line-through;font-size:15px}
+.size-label{font-size:13.5px;color:var(--muted);font-weight:600}
+.sizes{display:flex;flex-wrap:wrap;gap:6px}
+.size{min-width:42px;min-height:40px;padding:0 8px;border-radius:11px;border:1.5px solid var(--line);
+  background:var(--surface);font-weight:700;font-family:Archivo,sans-serif;font-size:14.5px}
+.size[aria-pressed="true"]{background:var(--volt);border-color:var(--volt);color:var(--volt-ink)}
+.add-btn{margin-top:auto;min-height:48px;border:0;border-radius:13px;background:var(--dark);color:#fff;
+  font-weight:700;font-size:16px}
+@media (prefers-color-scheme: dark){.add-btn{background:var(--volt);color:var(--volt-ink)}}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:36px 10px;font-size:16.5px}
+
+/* info blocks */
+.info-grid{display:grid;gap:14px}
+@media(min-width:760px){.info-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.info-grid{grid-template-columns:repeat(4,1fr)}}
+.info{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.info .ic{font-size:32px;display:block;margin-bottom:8px}
+.info h3{font-size:18px;margin-bottom:5px}
+.info p{margin:0;color:var(--muted);font-size:15px}
+.steps{display:grid;gap:12px;counter-reset:step}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.step .num{width:38px;height:38px;border-radius:50%;background:var(--volt);color:var(--volt-ink);
+  display:grid;place-items:center;font-weight:800;font-family:Archivo,sans-serif;margin-bottom:10px}
+.step h3{font-size:17px;margin-bottom:4px}
+.step p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* size guide + tracking */
+.two-col{display:grid;gap:14px}
+@media(min-width:860px){.two-col{grid-template-columns:1fr 1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.panel h2{font-size:23px;margin-bottom:6px}
+.panel>p{color:var(--muted);margin:0 0 14px}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:13.5px}
+td:first-child{font-weight:700;font-family:Archivo,sans-serif}
+.track-row{display:flex;gap:9px;flex-wrap:wrap}
+.track-row input{flex:1 1 200px;min-height:50px;border:1.5px solid var(--line);border-radius:13px;
+  padding:0 15px;background:var(--bg);text-transform:uppercase}
+.track-btn{min-height:50px;padding:0 22px;border:0;border-radius:13px;background:var(--dark);color:#fff;font-weight:700}
+@media (prefers-color-scheme: dark){.track-btn{background:var(--volt);color:var(--volt-ink)}}
+.track-result{margin-top:16px;display:none}
+.track-result.show{display:block}
+.t-steps{display:flex;flex-direction:column;gap:0;margin-top:8px}
+.t-step{display:flex;gap:12px;align-items:flex-start;padding:8px 0;color:var(--muted)}
+.t-dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;
+  display:grid;place-items:center;font-size:13px;background:var(--surface)}
+.t-step.done{color:var(--ink);font-weight:600}
+.t-step.done .t-dot{background:var(--good);border-color:var(--good);color:#fff}
+.wa-link{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:46px;padding:0 20px;
+  border-radius:999px;background:#1faa55;color:#fff;font-weight:700;text-decoration:none}
+
+/* footer */
+footer{margin-top:44px;background:var(--dark);color:#d7e0c8}
+.foot{display:grid;gap:22px;padding-top:34px;padding-bottom:26px}
+@media(min-width:760px){.foot{grid-template-columns:1.4fr 1fr 1fr}}
+footer h3{color:#fff;font-size:19px;margin-bottom:9px}
+footer p,footer li{color:#b9c6a6;font-size:15px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+footer a{color:var(--volt);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:36px}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);padding:15px 0 22px;font-size:13.5px;color:#93a37f}
+
+/* floating cart bar */
+.float-bar{position:fixed;left:12px;right:12px;z-index:45;display:none;
+  bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 12px)}
+.float-bar.show{display:block}
+.float-in{max-width:640px;margin:0 auto;background:var(--dark);color:#fff;border-radius:16px;
+  padding:10px 10px 10px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 16px 36px rgba(0,0,0,.35)}
+.float-in .ft b{font-family:Archivo,sans-serif;font-size:18px;display:block;line-height:1.2}
+.float-in .ft small{color:#c9d4ba}
+.float-in button{margin-left:auto;min-height:48px;padding:0 22px;border:0;border-radius:12px;
+  background:var(--volt);color:var(--volt-ink);font-weight:700;font-size:16px}
+
+/* drawer / modal */
+.overlay{position:fixed;inset:0;background:rgba(8,12,7,.55);z-index:60;display:none}
+.overlay.show{display:block}
+.drawer{position:fixed;z-index:61;background:var(--bg);display:none;flex-direction:column;
+  left:0;right:0;bottom:0;top:26px;border-radius:22px 22px 0 0;overflow:hidden}
+@media(min-width:760px){.drawer{left:auto;width:520px;top:0;border-radius:0}}
+.drawer.show{display:flex}
+.drawer-head{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line);
+  background:var(--surface)}
+.drawer-head h2{font-size:21px}
+.close-btn{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);
+  background:var(--surface);font-size:19px}
+.drawer-body{overflow-y:auto;padding:16px 18px 26px;
+  padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 26px)}
+.cart-item{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);
+  border-radius:15px;padding:12px;margin-bottom:10px;align-items:center}
+.ci-tile{width:62px;height:62px;border-radius:13px;display:grid;place-items:center;font-size:34px;flex:none}
+.ci-info{flex:1;min-width:0}
+.ci-info b{display:block;font-size:15.5px;line-height:1.3}
+.ci-info small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:38px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);
+  font-size:18px;font-weight:700}
+.qty span{min-width:26px;text-align:center;font-weight:700;font-family:Archivo,sans-serif}
+.ci-price{font-weight:700;font-family:Archivo,sans-serif;white-space:nowrap}
+.remove-btn{border:0;background:none;color:var(--accent);font-weight:600;min-height:36px;padding:0 2px;font-size:14px}
+.cart-empty{text-align:center;color:var(--muted);padding:34px 8px;font-size:16.5px}
+.form-title{font-size:19px;margin:22px 0 12px}
+.field{margin-bottom:12px}
+.field label{display:block;font-weight:600;font-size:14.5px;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;min-height:50px;border:1.5px solid var(--line);
+  border-radius:13px;padding:10px 14px;background:var(--surface);outline:none}
+.field textarea{min-height:74px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--volt)}
+.err{color:#c62f1d;font-size:13.5px;margin-top:4px;display:none}
+.err.show{display:block}
+.pay-options{display:grid;gap:9px}
+.pay{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1.5px solid var(--line);
+  border-radius:14px;padding:13px 15px;cursor:pointer;min-height:56px}
+.pay input{width:22px;height:22px;margin-top:3px;accent-color:var(--good);flex:none}
+.pay b{display:block;font-size:16px}
+.pay small{color:var(--muted)}
+.pay.selected{border-color:var(--good)}
+.send-box{display:none;background:var(--surface2);border:1px dashed var(--line);border-radius:14px;
+  padding:14px 16px;margin-top:10px;font-size:15px}
+.send-box.show{display:block}
+.send-num{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}
+.send-num b{font-family:Archivo,sans-serif;font-size:20px;letter-spacing:.5px}
+.copy-btn{min-height:40px;padding:0 15px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--surface);font-weight:700}
+.summary{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:15px 17px;margin-top:18px}
+.sum-row{display:flex;justify-content:space-between;padding:5px 0;font-size:15.5px}
+.sum-row.total{border-top:1px solid var(--line);margin-top:7px;padding-top:11px;font-weight:700;font-size:18px}
+.sum-row .free{color:var(--good);font-weight:700}
+.order-btn{width:100%;min-height:56px;border:0;border-radius:15px;background:var(--volt);
+  color:var(--volt-ink);font-weight:700;font-size:18px;margin-top:16px}
+.order-note{text-align:center;color:var(--muted);font-size:13.5px;margin:10px 0 0}
+
+/* confirmation */
+.modal{position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:16px;
+  background:rgba(8,12,7,.6)}
+.modal.show{display:grid}
+.modal-card{background:var(--surface);border-radius:22px;max-width:460px;width:100%;padding:28px 24px;
+  text-align:center;max-height:92vh;overflow-y:auto}
+.modal-card .big-ic{font-size:56px}
+.modal-card h2{font-size:25px;margin:8px 0 6px}
+.modal-card p{color:var(--muted);margin:0 0 14px}
+.invoice-box{background:var(--surface2);border-radius:14px;padding:14px 16px;text-align:left;
+  font-size:15px;margin-bottom:16px;white-space:pre-wrap;word-break:break-word}
+.invoice-box b.inv{font-family:Archivo,sans-serif;font-size:18px}
+.wa-big{display:flex;align-items:center;justify-content:center;gap:9px;min-height:56px;border-radius:15px;
+  background:#1faa55;color:#fff;font-weight:700;font-size:17.5px;text-decoration:none}
+.modal-close{width:100%;min-height:50px;margin-top:10px;border-radius:15px;border:1.5px solid var(--line);
+  background:var(--surface);font-weight:700}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);z-index:80;
+  bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 86px);
+  background:var(--dark);color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;
+  opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head">
+    <a class="logo" href="#">
+      <span class="logo-mark">👟</span>
+      <span>
+        <b data-bn="মোবারক শু হাউস" data-en="Mobarak Shoe House">মোবারক শু হাউস</b>
+        <small data-bn="সারা বাংলাদেশে হোম ডেলিভারি" data-en="Home delivery all over Bangladesh">সারা বাংলাদেশে হোম ডেলিভারি</small>
+      </span>
+    </a>
+    <div class="head-actions">
+      <button class="lang-btn" id="langBtn" type="button">EN</button>
+      <button class="cart-btn" id="cartBtn" type="button">
+        <span data-bn="🛒 কার্ট" data-en="🛒 Cart">🛒 কার্ট</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-in">
+    <span class="kick" data-bn="🚚 ক্যাশ অন ডেলিভারি সারা দেশে" data-en="🚚 Cash on delivery nationwide">🚚 ক্যাশ অন ডেলিভারি সারা দেশে</span>
+    <h1><span data-bn="পায়ের আরাম," data-en="Comfort for your feet,">পায়ের আরাম,</span><br>
+      <span class="hl" data-bn="স্টাইলের সাথে" data-en="style in every step">স্টাইলের সাথে</span></h1>
+    <p data-bn="স্নিকার্স, স্যান্ডেল, ফরমাল আর স্পোর্টস জুতা — পছন্দের সাইজ বেছে অর্ডার করুন, পণ্য হাতে পেয়ে টাকা দিন।"
+       data-en="Sneakers, sandals, formal and sports shoes — pick your size, order online, and pay when the shoes reach your door.">
+       স্নিকার্স, স্যান্ডেল, ফরমাল আর স্পোর্টস জুতা — পছন্দের সাইজ বেছে অর্ডার করুন, পণ্য হাতে পেয়ে টাকা দিন।</p>
+    <div class="hero-cta">
+      <a class="btn btn-volt" href="#shop" data-bn="জুতা দেখুন ↓" data-en="Shop shoes ↓">জুতা দেখুন ↓</a>
+      <a class="btn btn-ghost" href="#track" data-bn="অর্ডার ট্র্যাক করুন" data-en="Track your order">অর্ডার ট্র্যাক করুন</a>
+    </div>
+    <div class="hero-stats">
+      <span><b>64</b> <span data-bn="জেলায় ডেলিভারি" data-en="districts covered">জেলায় ডেলিভারি</span></span>
+      <span><b>39–44</b> <span data-bn="সাইজ পাওয়া যায়" data-en="sizes available">সাইজ পাওয়া যায়</span></span>
+      <span><b>7</b> <span data-bn="দিনে সাইজ বদলি" data-en="day size exchange">দিনে সাইজ বদলি</span></span>
+    </div>
+    <div class="hero-shoe" aria-hidden="true">👟</div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="shop">
+    <div class="sec-head">
+      <div>
+        <h2 data-bn="সব জুতা" data-en="All shoes">সব জুতা</h2>
+        <p data-bn="সাইজ বেছে কার্টে যোগ করুন" data-en="Choose a size and add to cart">সাইজ বেছে কার্টে যোগ করুন</p>
+      </div>
+    </div>
+    <div class="demo-note" data-bn="ℹ️ এটি ডেমো দোকান — নমুনা পণ্য ও দাম দেওয়া আছে। আসল ছবি, পণ্য ও দাম পরে বসানো যাবে।"
+      data-en="ℹ️ This is a demo shop with sample products and prices. Real photos, products and prices can be added later.">
+      ℹ️ এটি ডেমো দোকান — নমুনা পণ্য ও দাম দেওয়া আছে। আসল ছবি, পণ্য ও দাম পরে বসানো যাবে।</div>
+
+    <div class="toolbar">
+      <div class="chips" id="chips" role="group" aria-label="Category"></div>
+      <div class="tool-row">
+        <label class="search">🔍 <input id="searchInput" type="search"
+          data-bn-ph="জুতা খুঁজুন…" data-en-ph="Search shoes…" placeholder="জুতা খুঁজুন…"></label>
+        <select class="sort" id="sortSel" aria-label="Sort">
+          <option value="pop" data-bn="জনপ্রিয় আগে" data-en="Most popular">জনপ্রিয় আগে</option>
+          <option value="low" data-bn="দাম: কম থেকে বেশি" data-en="Price: low to high">দাম: কম থেকে বেশি</option>
+          <option value="high" data-bn="দাম: বেশি থেকে কম" data-en="Price: high to low">দাম: বেশি থেকে কম</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div>
+      <h2 data-bn="কেন আমাদের থেকে কিনবেন" data-en="Why shop with us">কেন আমাদের থেকে কিনবেন</h2>
+    </div></div>
+    <div class="info-grid">
+      <div class="info"><span class="ic">💵</span>
+        <h3 data-bn="ক্যাশ অন ডেলিভারি" data-en="Cash on delivery">ক্যাশ অন ডেলিভারি</h3>
+        <p data-bn="জুতা হাতে পেয়ে চেক করে তারপর টাকা দিন। বিকাশ/নগদ সেন্ড মানিও চলবে।"
+           data-en="Check the shoes first, then pay. bKash and Nagad send money also accepted.">জুতা হাতে পেয়ে চেক করে তারপর টাকা দিন। বিকাশ/নগদ সেন্ড মানিও চলবে।</p></div>
+      <div class="info"><span class="ic">🚚</span>
+        <h3 data-bn="সারা দেশে ডেলিভারি" data-en="Nationwide delivery">সারা দেশে ডেলিভারি</h3>
+        <p data-bn="ঢাকার ভিতরে ১–২ দিন, ঢাকার বাইরে ২–৪ দিনে হোম ডেলিভারি। ৳২,৫০০+ অর্ডারে ডেলিভারি ফ্রি।"
+           data-en="1–2 days inside Dhaka, 2–4 days outside. Free delivery on orders over ৳2,500.">ঢাকার ভিতরে ১–২ দিন, ঢাকার বাইরে ২–৪ দিনে হোম ডেলিভারি। ৳২,৫০০+ অর্ডারে ডেলিভারি ফ্রি।</p></div>
+      <div class="info"><span class="ic">🔄</span>
+        <h3 data-bn="সহজ সাইজ বদলি" data-en="Easy size exchange">সহজ সাইজ বদলি</h3>
+        <p data-bn="সাইজ না মিললে ৭ দিনের মধ্যে বদলে নিন — জুতা অব্যবহৃত থাকলেই হবে।"
+           data-en="Wrong size? Exchange within 7 days as long as the shoes are unused.">সাইজ না মিললে ৭ দিনের মধ্যে বদলে নিন — জুতা অব্যবহৃত থাকলেই হবে।</p></div>
+      <div class="info"><span class="ic">✅</span>
+        <h3 data-bn="মান যাচাই করে পাঠাই" data-en="Quality checked">মান যাচাই করে পাঠাই</h3>
+        <p data-bn="প্রতিটি জোড়া প্যাক করার আগে সেলাই, সোল আর সাইজ যাচাই করা হয়।"
+           data-en="Every pair is checked for stitching, sole and size before packing.">প্রতিটি জোড়া প্যাক করার আগে সেলাই, সোল আর সাইজ যাচাই করা হয়।</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div>
+      <h2 data-bn="কীভাবে অর্ডার করবেন" data-en="How to order">কীভাবে অর্ডার করবেন</h2>
+    </div></div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div>
+        <h3 data-bn="জুতা ও সাইজ বাছুন" data-en="Pick shoe & size">জুতা ও সাইজ বাছুন</h3>
+        <p data-bn="পছন্দের জুতায় সাইজ (39–44) সিলেক্ট করে কার্টে যোগ করুন।"
+           data-en="Select your size (39–44) and add the shoe to your cart.">পছন্দের জুতায় সাইজ (39–44) সিলেক্ট করে কার্টে যোগ করুন।</p></div>
+      <div class="step"><div class="num">2</div>
+        <h3 data-bn="নাম, মোবাইল, ঠিকানা দিন" data-en="Give name, mobile, address">নাম, মোবাইল, ঠিকানা দিন</h3>
+        <p data-bn="চেকআউটে তথ্য দিয়ে পেমেন্ট পদ্ধতি বেছে অর্ডার করুন।"
+           data-en="Fill in checkout, choose a payment method and place the order.">চেকআউটে তথ্য দিয়ে পেমেন্ট পদ্ধতি বেছে অর্ডার করুন।</p></div>
+      <div class="step"><div class="num">3</div>
+        <h3 data-bn="ইনভয়েস নম্বর পাবেন" data-en="Get your invoice number">ইনভয়েস নম্বর পাবেন</h3>
+        <p data-bn="অর্ডার হলেই ইনভয়েস নম্বরসহ অর্ডার হোয়াটসঅ্যাপে পাঠিয়ে দিন।"
+           data-en="You get an invoice number — send the order to us on WhatsApp.">অর্ডার হলেই ইনভয়েস নম্বরসহ অর্ডার হোয়াটসঅ্যাপে পাঠিয়ে দিন।</p></div>
+      <div class="step"><div class="num">4</div>
+        <h3 data-bn="বাসায় পেয়ে টাকা দিন" data-en="Pay at your door">বাসায় পেয়ে টাকা দিন</h3>
+        <p data-bn="ডেলিভারি ম্যানের কাছ থেকে জুতা বুঝে নিয়ে মূল্য পরিশোধ করুন।"
+           data-en="Receive the shoes from the delivery person and pay.">ডেলিভারি ম্যানের কাছ থেকে জুতা বুঝে নিয়ে মূল্য পরিশোধ করুন।</p></div>
+    </div>
+  </section>
+
+  <section id="track">
+    <div class="two-col">
+      <div class="panel">
+        <h2 data-bn="📏 সাইজ গাইড" data-en="📏 Size guide">📏 সাইজ গাইড</h2>
+        <p data-bn="পায়ের পাতার দৈর্ঘ্য মেপে সাইজ মিলিয়ে নিন। দুই সাইজের মাঝে পড়লে বড়টা নিন।"
+           data-en="Measure your foot length and match the size. Between two sizes? Take the bigger one.">পায়ের পাতার দৈর্ঘ্য মেপে সাইজ মিলিয়ে নিন। দুই সাইজের মাঝে পড়লে বড়টা নিন।</p>
+        <table>
+          <thead><tr>
+            <th data-bn="সাইজ (EU)" data-en="Size (EU)">সাইজ (EU)</th>
+            <th data-bn="পায়ের দৈর্ঘ্য" data-en="Foot length">পায়ের দৈর্ঘ্য</th>
+            <th data-bn="UK" data-en="UK">UK</th>
+          </tr></thead>
+          <tbody>
+            <tr><td>39</td><td>24.5 cm</td><td>6</td></tr>
+            <tr><td>40</td><td>25.0 cm</td><td>6.5</td></tr>
+            <tr><td>41</td><td>25.7 cm</td><td>7.5</td></tr>
+            <tr><td>42</td><td>26.0 cm</td><td>8</td></tr>
+            <tr><td>43</td><td>27.0 cm</td><td>9</td></tr>
+            <tr><td>44</td><td>27.5 cm</td><td>9.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2 data-bn="📦 অর্ডার ট্র্যাক করুন" data-en="📦 Track your order">📦 অর্ডার ট্র্যাক করুন</h2>
+        <p data-bn="অর্ডারের সময় পাওয়া ইনভয়েস নম্বরটি লিখুন।"
+           data-en="Enter the invoice number you received when ordering.">অর্ডারের সময় পাওয়া ইনভয়েস নম্বরটি লিখুন।</p>
+        <div class="track-row">
+          <input id="trackInput" type="text" placeholder="MSH-20261226-1234" autocomplete="off">
+          <button class="track-btn" id="trackBtn" type="button" data-bn="খুঁজুন" data-en="Track">খুঁজুন</button>
+        </div>
+        <div class="track-result" id="trackResult"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h3 data-bn="মোবারক শু হাউস" data-en="Mobarak Shoe House">মোবারক শু হাউস</h3>
+        <p data-bn="স্নিকার্স, স্যান্ডেল, ফরমাল ও স্পোর্টস জুতা — সারা বাংলাদেশে ক্যাশ অন ডেলিভারিতে।"
+           data-en="Sneakers, sandals, formal and sports shoes — cash on delivery all over Bangladesh.">স্নিকার্স, স্যান্ডেল, ফরমাল ও স্পোর্টস জুতা — সারা বাংলাদেশে ক্যাশ অন ডেলিভারিতে।</p>
+      </div>
+      <div>
+        <h3 data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</h3>
+        <ul>
+          <li><a href="https://wa.me/966572403022" target="_blank" rel="noopener">💬 WhatsApp: +966 572403022</a></li>
+          <li><a href="tel:+966572403022">📞 +966 572403022</a></li>
+          <li data-bn="🕘 প্রতিদিন সকাল ৯টা – রাত ১০টা" data-en="🕘 Daily 9am – 10pm">🕘 প্রতিদিন সকাল ৯টা – রাত ১০টা</li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-bn="পেমেন্ট" data-en="Payment">পেমেন্ট</h3>
+        <ul>
+          <li data-bn="💵 ক্যাশ অন ডেলিভারি" data-en="💵 Cash on delivery">💵 ক্যাশ অন ডেলিভারি</li>
+          <li data-bn="📱 বিকাশ সেন্ড মানি" data-en="📱 bKash send money">📱 বিকাশ সেন্ড মানি</li>
+          <li data-bn="📱 নগদ সেন্ড মানি" data-en="📱 Nagad send money">📱 নগদ সেন্ড মানি</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom" data-bn="© মোবারক শু হাউস — ডেমো ওয়েবসাইট" data-en="© Mobarak Shoe House — demo website">© মোবারক শু হাউস — ডেমো ওয়েবসাইট</div>
+  </div>
+</footer>
+
+<!-- floating cart bar -->
+<div class="float-bar" id="floatBar">
+  <div class="float-in">
+    <div class="ft">
+      <b id="floatTotal">৳0</b>
+      <small id="floatCount"></small>
+    </div>
+    <button type="button" id="floatBtn" data-bn="অর্ডার করুন →" data-en="Checkout →">অর্ডার করুন →</button>
+  </div>
+</div>
+
+<!-- cart / checkout drawer -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Cart and checkout">
+  <div class="drawer-head">
+    <h2 data-bn="🛒 কার্ট ও চেকআউট" data-en="🛒 Cart & checkout">🛒 কার্ট ও চেকআউট</h2>
+    <button class="close-btn" id="closeDrawer" type="button" aria-label="Close">✕</button>
+  </div>
+  <div class="drawer-body">
+    <div id="cartItems"></div>
+
+    <div id="checkoutArea">
+      <h3 class="form-title" data-bn="ডেলিভারির তথ্য" data-en="Delivery details">ডেলিভারির তথ্য</h3>
+      <div class="field">
+        <label for="fName" data-bn="আপনার নাম *" data-en="Your name *">আপনার নাম *</label>
+        <input id="fName" type="text" autocomplete="name"
+          data-bn-ph="যেমন: মোঃ রহিম উদ্দিন" data-en-ph="e.g. Md. Rahim Uddin" placeholder="যেমন: মোঃ রহিম উদ্দিন">
+        <div class="err" id="errName"></div>
+      </div>
+      <div class="field">
+        <label for="fMobile" data-bn="মোবাইল নম্বর *" data-en="Mobile number *">মোবাইল নম্বর *</label>
+        <input id="fMobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX">
+        <div class="err" id="errMobile"></div>
+      </div>
+      <div class="field">
+        <label for="fArea" data-bn="ডেলিভারি এলাকা *" data-en="Delivery area *">ডেলিভারি এলাকা *</label>
+        <select id="fArea">
+          <option value="dhaka" data-bn="ঢাকার ভিতরে — ডেলিভারি ৳৬০" data-en="Inside Dhaka — delivery ৳60">ঢাকার ভিতরে — ডেলিভারি ৳৬০</option>
+          <option value="outside" data-bn="ঢাকার বাইরে — ডেলিভারি ৳১২০" data-en="Outside Dhaka — delivery ৳120">ঢাকার বাইরে — ডেলিভারি ৳১২০</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fAddress" data-bn="সম্পূর্ণ ঠিকানা *" data-en="Full address *">সম্পূর্ণ ঠিকানা *</label>
+        <textarea id="fAddress"
+          data-bn-ph="বাসা/হোল্ডিং, রোড, এলাকা, থানা, জেলা"
+          data-en-ph="House/holding, road, area, thana, district"
+          placeholder="বাসা/হোল্ডিং, রোড, এলাকা, থানা, জেলা"></textarea>
+        <div class="err" id="errAddress"></div>
+      </div>
+      <div class="field">
+        <label for="fNote" data-bn="নোট (যদি থাকে)" data-en="Note (optional)">নোট (যদি থাকে)</label>
+        <input id="fNote" type="text"
+          data-bn-ph="যেমন: সন্ধ্যার পর ডেলিভারি দেবেন" data-en-ph="e.g. Deliver after evening"
+          placeholder="যেমন: সন্ধ্যার পর ডেলিভারি দেবেন">
+      </div>
+
+      <h3 class="form-title" data-bn="পেমেন্ট পদ্ধতি" data-en="Payment method">পেমেন্ট পদ্ধতি</h3>
+      <div class="pay-options" id="payOptions">
+        <label class="pay selected">
+          <input type="radio" name="pay" value="cod" checked>
+          <span><b data-bn="💵 ক্যাশ অন ডেলিভারি" data-en="💵 Cash on delivery">💵 ক্যাশ অন ডেলিভারি</b>
+          <small data-bn="জুতা হাতে পেয়ে টাকা দিন" data-en="Pay when you receive the shoes">জুতা হাতে পেয়ে টাকা দিন</small></span>
+        </label>
+        <label class="pay">
+          <input type="radio" name="pay" value="bkash">
+          <span><b data-bn="📱 বিকাশ সেন্ড মানি" data-en="📱 bKash send money">📱 বিকাশ সেন্ড মানি</b>
+          <small data-bn="আগে পেমেন্ট করে TrxID দিন" data-en="Pay first, then give the TrxID">আগে পেমেন্ট করে TrxID দিন</small></span>
+        </label>
+        <label class="pay">
+          <input type="radio" name="pay" value="nagad">
+          <span><b data-bn="📱 নগদ সেন্ড মানি" data-en="📱 Nagad send money">📱 নগদ সেন্ড মানি</b>
+          <small data-bn="আগে পেমেন্ট করে TrxID দিন" data-en="Pay first, then give the TrxID">আগে পেমেন্ট করে TrxID দিন</small></span>
+        </label>
+      </div>
+
+      <div class="send-box" id="sendBox">
+        <div id="sendText"></div>
+        <div class="send-num">
+          <b>01XXXXXXXXX</b>
+          <button class="copy-btn" id="copyNum" type="button" data-bn="নম্বর কপি করুন" data-en="Copy number">নম্বর কপি করুন</button>
+        </div>
+        <div class="field" style="margin:8px 0 0">
+          <label for="fTrx" data-bn="Transaction ID (TrxID) *" data-en="Transaction ID (TrxID) *">Transaction ID (TrxID) *</label>
+          <input id="fTrx" type="text" placeholder="যেমন: 9HX7K2LMNP" autocomplete="off">
+          <div class="err" id="errTrx"></div>
+        </div>
+      </div>
+
+      <div class="summary" id="summary"></div>
+
+      <button class="order-btn" id="orderBtn" type="button"
+        data-bn="✅ অর্ডার নিশ্চিত করুন" data-en="✅ Place order">✅ অর্ডার নিশ্চিত করুন</button>
+      <p class="order-note" data-bn="অর্ডারের পর ইনভয়েস নম্বরসহ অর্ডারটি হোয়াটসঅ্যাপে পাঠাতে হবে।"
+         data-en="After ordering, send the order with its invoice number via WhatsApp.">অর্ডারের পর ইনভয়েস নম্বরসহ অর্ডারটি হোয়াটসঅ্যাপে পাঠাতে হবে।</p>
+    </div>
+  </div>
+</aside>
+
+<!-- confirmation -->
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="big-ic">🎉</div>
+    <h2 data-bn="অর্ডার হয়ে গেছে!" data-en="Order placed!">অর্ডার হয়ে গেছে!</h2>
+    <p data-bn="শেষ ধাপ: নিচের বোতামে চাপ দিয়ে ইনভয়েসসহ অর্ডারটি আমাদের হোয়াটসঅ্যাপে পাঠিয়ে দিন।"
+       data-en="Last step: tap the button below to send your order with the invoice to our WhatsApp.">শেষ ধাপ: নিচের বোতামে চাপ দিয়ে ইনভয়েসসহ অর্ডারটি আমাদের হোয়াটসঅ্যাপে পাঠিয়ে দিন।</p>
+    <div class="invoice-box" id="invoiceBox"></div>
+    <a class="wa-big" id="waSend" href="#" target="_blank" rel="noopener"
+       data-bn="💬 হোয়াটসঅ্যাপে অর্ডার পাঠান" data-en="💬 Send order on WhatsApp">💬 হোয়াটসঅ্যাপে অর্ডার পাঠান</a>
+    <button class="modal-close" id="confirmClose" type="button"
+       data-bn="ঠিক আছে" data-en="OK">ঠিক আছে</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var WA_NUMBER = "966572403022";
+var SEND_MONEY_NUMBER = "01XXXXXXXXX";
+var FREE_DELIVERY_OVER = 2500;
+
+var CATS = [
+  {id:"all",     bn:"সব",          en:"All"},
+  {id:"sneakers",bn:"স্নিকার্স",   en:"Sneakers"},
+  {id:"sandal",  bn:"স্যান্ডেল",   en:"Sandals"},
+  {id:"formal",  bn:"ফরমাল",       en:"Formal"},
+  {id:"sports",  bn:"স্পোর্টস",    en:"Sports"},
+  {id:"new",     bn:"নতুন এসেছে",  en:"New arrivals"}
+];
+
+var PRODUCTS = [
+  {id:1, emoji:"👟", bg:"#dcefc0", cat:"sneakers", isNew:true,  price:1450, old:1890,
+   bn:"রানিং স্নিকার্স প্রো", en:"Running Sneakers Pro"},
+  {id:2, emoji:"👟", bg:"#e3ecf7", cat:"sneakers", isNew:false, price:1250, old:1650,
+   bn:"সাদা স্ট্রিট স্নিকার্স", en:"White Street Sneakers"},
+  {id:3, emoji:"👟", bg:"#fde8d7", cat:"sports",   isNew:true,  price:1650, old:2200,
+   bn:"স্পোর্টস ট্রেনিং শু", en:"Sports Training Shoe"},
+  {id:4, emoji:"🥾", bg:"#e8e0f5", cat:"sports",   isNew:false, price:1850, old:2400,
+   bn:"ফুটবল বুট", en:"Football Boot"},
+  {id:5, emoji:"👞", bg:"#f3e5d8", cat:"formal",   isNew:false, price:1950, old:2600,
+   bn:"লেদার ফরমাল শু", en:"Leather Formal Shoe"},
+  {id:6, emoji:"🥿", bg:"#e0f2e9", cat:"formal",   isNew:true,  price:1350, old:1750,
+   bn:"অফিস লোফার", en:"Office Loafer"},
+  {id:7, emoji:"👞", bg:"#eceff1", cat:"formal",   isNew:false, price:2250, old:2900,
+   bn:"প্রিমিয়াম অক্সফোর্ড শু", en:"Premium Oxford Shoe"},
+  {id:8, emoji:"🩴", bg:"#fff3c4", cat:"sandal",   isNew:false, price:650,  old:850,
+   bn:"আরামদায়ক স্যান্ডেল", en:"Comfort Sandal"},
+  {id:9, emoji:"🩴", bg:"#fde2e2", cat:"sandal",   isNew:true,  price:950,  old:1250,
+   bn:"লেদার স্যান্ডেল", en:"Leather Sandal"},
+  {id:10,emoji:"👠", bg:"#fbe3f0", cat:"sandal",   isNew:false, price:1150, old:1500,
+   bn:"মেয়েদের হিল স্যান্ডেল", en:"Women's Heel Sandal"},
+  {id:11,emoji:"👡", bg:"#e6f4ea", cat:"sandal",   isNew:false, price:850,  old:1100,
+   bn:"মেয়েদের ফ্ল্যাট স্যান্ডেল", en:"Women's Flat Sandal"},
+  {id:12,emoji:"👟", bg:"#d9f2f7", cat:"sneakers", isNew:true,  price:890,  old:1200,
+   bn:"বাচ্চাদের স্নিকার্স", en:"Kids Sneakers"}
+];
+
+var SIZES = [39,40,41,42,43,44];
+var lang = "bn";
+var activeCat = "all";
+var cart = [];            // {id, size, qty}
+var selectedSize = {};    // productId -> size
+var lastOrder = null;     // {invoice, ...}
+
+var T = {
+  bn:{add:"কার্টে যোগ করুন", size:"সাইজ বাছুন:", newBadge:"নতুন", empty:"এই ক্যাটাগরিতে কোনো জুতা পাওয়া যায়নি।",
+      added:"কার্টে যোগ হয়েছে ✅", items:"টি পণ্য", subtotal:"পণ্যের দাম", delivery:"ডেলিভারি চার্জ",
+      free:"ফ্রি", total:"সর্বমোট", remove:"মুছে ফেলুন", cartEmpty:"কার্ট খালি। পছন্দের জুতা কার্টে যোগ করুন।",
+      sizeWord:"সাইজ", copied:"নম্বর কপি হয়েছে ✅",
+      errName:"আপনার নাম লিখুন", errMobile:"সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01 দিয়ে শুরু)",
+      errAddress:"সম্পূর্ণ ঠিকানা লিখুন", errTrx:"পেমেন্টের Transaction ID (TrxID) দিন",
+      errCart:"আগে কার্টে জুতা যোগ করুন",
+      sendBkash:"বিকাশ অ্যাপ থেকে নিচের নম্বরে <b>সেন্ড মানি</b> করে TrxID টি বসান:",
+      sendNagad:"নগদ অ্যাপ থেকে নিচের নম্বরে <b>সেন্ড মানি</b> করে TrxID টি বসান:",
+      payCod:"ক্যাশ অন ডেলিভারি", payBkash:"বিকাশ সেন্ড মানি", payNagad:"নগদ সেন্ড মানি",
+      areaDhaka:"ঢাকার ভিতরে", areaOutside:"ঢাকার বাইরে",
+      trackFound:"আপনার অর্ডার পাওয়া গেছে 🎉",
+      t1:"অর্ডার পেয়েছি", t2:"জুতা প্রস্তুত হচ্ছে", t3:"ডেলিভারিতে বের হয়েছে", t4:"ডেলিভারি সম্পন্ন",
+      trackAsk:"এই ইনভয়েস নম্বরের অর্ডার এই ডিভাইসে পাওয়া যায়নি। হোয়াটসঅ্যাপে ইনভয়েস নম্বর পাঠিয়ে অবস্থা জেনে নিন:",
+      trackWa:"💬 হোয়াটসঅ্যাপে জিজ্ঞেস করুন", trackEmpty:"ইনভয়েস নম্বর লিখুন",
+      freeHint:function(n){return "আরো ৳"+n+" কিনলেই ডেলিভারি ফ্রি!";}
+  },
+  en:{add:"Add to cart", size:"Choose size:", newBadge:"New", empty:"No shoes found in this category.",
+      added:"Added to cart ✅", items:"items", subtotal:"Subtotal", delivery:"Delivery charge",
+      free:"FREE", total:"Total", remove:"Remove", cartEmpty:"Your cart is empty. Add a pair you like.",
+      sizeWord:"Size", copied:"Number copied ✅",
+      errName:"Please enter your name", errMobile:"Enter a valid 11-digit mobile number (starting with 01)",
+      errAddress:"Please enter your full address", errTrx:"Please enter the payment Transaction ID (TrxID)",
+      errCart:"Add a shoe to the cart first",
+      sendBkash:"Send money from your <b>bKash</b> app to the number below, then enter the TrxID:",
+      sendNagad:"Send money from your <b>Nagad</b> app to the number below, then enter the TrxID:",
+      payCod:"Cash on delivery", payBkash:"bKash send money", payNagad:"Nagad send money",
+      areaDhaka:"Inside Dhaka", areaOutside:"Outside Dhaka",
+      trackFound:"Your order was found 🎉",
+      t1:"Order received", t2:"Preparing your shoes", t3:"Out for delivery", t4:"Delivered",
+      trackAsk:"This invoice was not found on this device. Send the invoice number on WhatsApp to check its status:",
+      trackWa:"💬 Ask on WhatsApp", trackEmpty:"Enter your invoice number",
+      freeHint:function(n){return "Add ৳"+n+" more for free delivery!";}
+  }
+};
+
+function $(id){return document.getElementById(id);}
+function money(n){return "৳"+n.toLocaleString("en-US");}
+function catName(id){for(var i=0;i<CATS.length;i++){if(CATS[i].id===id)return CATS[i][lang];}return id;}
+function productById(id){for(var i=0;i<PRODUCTS.length;i++){if(PRODUCTS[i].id===id)return PRODUCTS[i];}return null;}
+
+var toastTimer=null;
+function toast(msg){
+  var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove("show");},2200);
+}
+
+/* ---------- language ---------- */
+function applyLang(){
+  document.documentElement.lang = lang;
+  $("langBtn").textContent = lang==="bn" ? "EN" : "বাংলা";
+  var els=document.querySelectorAll("[data-bn]");
+  for(var i=0;i<els.length;i++){ els[i].textContent = els[i].getAttribute("data-"+lang); }
+  var phs=document.querySelectorAll("[data-bn-ph]");
+  for(var j=0;j<phs.length;j++){ phs[j].placeholder = phs[j].getAttribute("data-"+lang+"-ph"); }
+  renderChips(); renderGrid(); renderCart(); syncPay();
+}
+$("langBtn").addEventListener("click",function(){
+  lang = lang==="bn" ? "en" : "bn";
+  applyLang();
+});
+
+/* ---------- catalogue ---------- */
+function renderChips(){
+  var box=$("chips"); box.innerHTML="";
+  CATS.forEach(function(c){
+    var b=document.createElement("button");
+    b.type="button"; b.className="chip"; b.textContent=c[lang];
+    b.setAttribute("aria-pressed", c.id===activeCat ? "true":"false");
+    b.addEventListener("click",function(){ activeCat=c.id; renderChips(); renderGrid(); });
+    box.appendChild(b);
+  });
+}
+
+function renderGrid(){
+  var q=$("searchInput").value.trim().toLowerCase();
+  var sort=$("sortSel").value;
+  var list=PRODUCTS.filter(function(p){
+    if(activeCat==="new" && !p.isNew) return false;
+    if(activeCat!=="all" && activeCat!=="new" && p.cat!==activeCat) return false;
+    if(q && (p.bn+" "+p.en).toLowerCase().indexOf(q)===-1) return false;
+    return true;
+  });
+  if(sort==="low") list=list.slice().sort(function(a,b){return a.price-b.price;});
+  if(sort==="high") list=list.slice().sort(function(a,b){return b.price-a.price;});
+
+  var grid=$("grid"); grid.innerHTML="";
+  if(!list.length){
+    var e=document.createElement("div"); e.className="empty"; e.textContent=T[lang].empty;
+    grid.appendChild(e); return;
+  }
+  list.forEach(function(p){
+    if(!selectedSize[p.id]) selectedSize[p.id]=42;
+    var off=Math.round((1-p.price/p.old)*100);
+    var card=document.createElement("article"); card.className="card";
+
+    var tile=document.createElement("div"); tile.className="tile"; tile.style.background=p.bg;
+    tile.innerHTML="<span aria-hidden='true'>"+p.emoji+"</span>"+
+      "<span class='badge'>-"+off+"%</span>"+
+      (p.isNew ? "<span class='badge badge-new'>"+T[lang].newBadge+"</span>" : "");
+    card.appendChild(tile);
+
+    var body=document.createElement("div"); body.className="card-body";
+    var cat=document.createElement("div"); cat.className="card-cat"; cat.textContent=catName(p.cat);
+    var h=document.createElement("h3"); h.textContent=p[lang];
+    var pr=document.createElement("div"); pr.className="price-row";
+    pr.innerHTML="<span class='price'>"+money(p.price)+"</span><span class='old'>"+money(p.old)+"</span>";
+    var sl=document.createElement("div"); sl.className="size-label"; sl.textContent=T[lang].size;
+    var sizes=document.createElement("div"); sizes.className="sizes";
+    SIZES.forEach(function(s){
+      var sb=document.createElement("button");
+      sb.type="button"; sb.className="size"; sb.textContent=s;
+      sb.setAttribute("aria-pressed", selectedSize[p.id]===s ? "true":"false");
+      sb.setAttribute("aria-label", T[lang].sizeWord+" "+s);
+      sb.addEventListener("click",function(){
+        selectedSize[p.id]=s;
+        var btns=sizes.querySelectorAll(".size");
+        for(var i=0;i<btns.length;i++) btns[i].setAttribute("aria-pressed", SIZES[i]===s?"true":"false");
+      });
+      sizes.appendChild(sb);
+    });
+    var add=document.createElement("button");
+    add.type="button"; add.className="add-btn"; add.textContent="🛒 "+T[lang].add;
+    add.addEventListener("click",function(){ addToCart(p.id, selectedSize[p.id]); });
+
+    body.appendChild(cat); body.appendChild(h); body.appendChild(pr);
+    body.appendChild(sl); body.appendChild(sizes); body.appendChild(add);
+    card.appendChild(body);
+    grid.appendChild(card);
+  });
+}
+$("searchInput").addEventListener("input",renderGrid);
+$("sortSel").addEventListener("change",renderGrid);
+
+/* ---------- cart ---------- */
+function addToCart(id,size){
+  for(var i=0;i<cart.length;i++){
+    if(cart[i].id===id && cart[i].size===size){ cart[i].qty++; renderCart(); toast(T[lang].added); return; }
+  }
+  cart.push({id:id,size:size,qty:1});
+  renderCart(); toast(T[lang].added);
+}
+function cartCountTotal(){ return cart.reduce(function(s,i){return s+i.qty;},0); }
+function cartSubtotal(){
+  return cart.reduce(function(s,i){ return s + productById(i.id).price*i.qty; },0);
+}
+function deliveryCharge(){
+  if(!cart.length) return 0;
+  if(cartSubtotal()>=FREE_DELIVERY_OVER) return 0;
+  return $("fArea").value==="dhaka" ? 60 : 120;
+}
+
+function renderCart(){
+  var count=cartCountTotal(), sub=cartSubtotal();
+  $("cartCount").textContent=count;
+  var bar=$("floatBar");
+  if(count>0){
+    bar.classList.add("show");
+    $("floatTotal").textContent=money(sub);
+    $("floatCount").textContent=count+" "+T[lang].items;
+  } else bar.classList.remove("show");
+  document.body.classList.toggle("has-cart", count>0);
+
+  var box=$("cartItems"); box.innerHTML="";
+  if(!cart.length){
+    var e=document.createElement("div"); e.className="cart-empty";
+    e.textContent="🛒 "+T[lang].cartEmpty; box.appendChild(e);
+  }
+  cart.forEach(function(item,idx){
+    var p=productById(item.id);
+    var row=document.createElement("div"); row.className="cart-item";
+    row.innerHTML=
+      "<div class='ci-tile' style='background:"+p.bg+"'>"+p.emoji+"</div>"+
+      "<div class='ci-info'><b></b><small>"+T[lang].sizeWord+" "+item.size+"</small><br>"+
+      "<button type='button' class='remove-btn'>"+T[lang].remove+"</button></div>"+
+      "<div class='qty'><button type='button' data-a='dec' aria-label='-'>−</button>"+
+      "<span>"+item.qty+"</span>"+
+      "<button type='button' data-a='inc' aria-label='+'>+</button></div>"+
+      "<div class='ci-price'>"+money(p.price*item.qty)+"</div>";
+    row.querySelector("b").textContent=p[lang];
+    row.querySelector("[data-a='dec']").addEventListener("click",function(){
+      item.qty--; if(item.qty<1) cart.splice(idx,1); renderCart();
+    });
+    row.querySelector("[data-a='inc']").addEventListener("click",function(){
+      item.qty++; renderCart();
+    });
+    row.querySelector(".remove-btn").addEventListener("click",function(){
+      cart.splice(idx,1); renderCart();
+    });
+    box.appendChild(row);
+  });
+
+  var del=deliveryCharge();
+  var hint="";
+  if(cart.length && sub<FREE_DELIVERY_OVER)
+    hint="<div class='sum-row'><span>🎁 "+T[lang].freeHint((FREE_DELIVERY_OVER-sub).toLocaleString("en-US"))+"</span></div>";
+  $("summary").innerHTML=
+    "<div class='sum-row'><span>"+T[lang].subtotal+"</span><span>"+money(sub)+"</span></div>"+
+    "<div class='sum-row'><span>"+T[lang].delivery+"</span><span>"+
+      (cart.length && del===0 ? "<span class='free'>"+T[lang].free+"</span>" : money(del))+"</span></div>"+
+    hint+
+    "<div class='sum-row total'><span>"+T[lang].total+"</span><span>"+money(sub+del)+"</span></div>";
+}
+$("fArea").addEventListener("change",renderCart);
+
+/* drawer */
+function openDrawer(){ $("overlay").classList.add("show"); $("drawer").classList.add("show"); }
+function closeDrawerFn(){ $("overlay").classList.remove("show"); $("drawer").classList.remove("show"); }
+$("cartBtn").addEventListener("click",openDrawer);
+$("floatBtn").addEventListener("click",openDrawer);
+$("closeDrawer").addEventListener("click",closeDrawerFn);
+$("overlay").addEventListener("click",closeDrawerFn);
+
+/* ---------- payment ---------- */
+function payMethod(){
+  var r=document.querySelector("input[name='pay']:checked");
+  return r ? r.value : "cod";
+}
+function syncPay(){
+  var labels=document.querySelectorAll(".pay");
+  for(var i=0;i<labels.length;i++){
+    var input=labels[i].querySelector("input");
+    labels[i].classList.toggle("selected", input.checked);
+  }
+  var m=payMethod();
+  var box=$("sendBox");
+  if(m==="cod"){ box.classList.remove("show"); }
+  else{
+    box.classList.add("show");
+    $("sendText").innerHTML = m==="bkash" ? T[lang].sendBkash : T[lang].sendNagad;
+  }
+}
+var payInputs=document.querySelectorAll("input[name='pay']");
+for(var pi=0;pi<payInputs.length;pi++) payInputs[pi].addEventListener("change",syncPay);
+
+$("copyNum").addEventListener("click",function(){
+  function done(){ toast(T[lang].copied); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(SEND_MONEY_NUMBER).then(done,function(){ toast(SEND_MONEY_NUMBER); });
+  } else toast(SEND_MONEY_NUMBER);
+});
+
+/* ---------- order ---------- */
+function showErr(id,msg){
+  var e=$(id);
+  if(msg){ e.textContent=msg; e.classList.add("show"); }
+  else { e.textContent=""; e.classList.remove("show"); }
+  return !msg;
+}
+function makeInvoice(){
+  var d=new Date();
+  function pad(n){return (n<10?"0":"")+n;}
+  var stamp=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+  var rand=Math.floor(1000+Math.random()*9000);
+  return "MSH-"+stamp+"-"+rand;
+}
+
+$("orderBtn").addEventListener("click",function(){
+  var t=T[lang];
+  if(!cart.length){ toast(t.errCart); return; }
+  var name=$("fName").value.trim();
+  var mobile=$("fMobile").value.trim().replace(/[\s-]/g,"");
+  var address=$("fAddress").value.trim();
+  var note=$("fNote").value.trim();
+  var area=$("fArea").value;
+  var method=payMethod();
+  var trx=$("fTrx").value.trim();
+
+  var ok=true;
+  ok=showErr("errName", name? "":t.errName) && ok;
+  ok=showErr("errMobile", /^01[3-9]\d{8}$/.test(mobile)? "":t.errMobile) && ok;
+  ok=showErr("errAddress", address? "":t.errAddress) && ok;
+  if(method!=="cod") ok=showErr("errTrx", trx? "":t.errTrx) && ok;
+  else showErr("errTrx","");
+  if(!ok) return;
+
+  var sub=cartSubtotal(), del=deliveryCharge(), total=sub+del;
+  var invoice=makeInvoice();
+  var payLabel = method==="cod"?t.payCod:(method==="bkash"?t.payBkash:t.payNagad);
+  var areaLabel = area==="dhaka"?t.areaDhaka:t.areaOutside;
+
+  var lines=[];
+  lines.push("🧾 "+(lang==="bn"?"নতুন অর্ডার — মোবারক শু হাউস":"New order — Mobarak Shoe House"));
+  lines.push((lang==="bn"?"ইনভয়েস নম্বর: ":"Invoice: ")+invoice);
+  lines.push("--------------------");
+  cart.forEach(function(item,i){
+    var p=productById(item.id);
+    lines.push((i+1)+". "+p[lang]+" ("+t.sizeWord+" "+item.size+") × "+item.qty+" = "+money(p.price*item.qty));
+  });
+  lines.push("--------------------");
+  lines.push(t.subtotal+": "+money(sub));
+  lines.push(t.delivery+" ("+areaLabel+"): "+(del===0?t.free:money(del)));
+  lines.push(t.total+": "+money(total));
+  lines.push((lang==="bn"?"পেমেন্ট: ":"Payment: ")+payLabel+(method!=="cod"?" (TrxID: "+trx+")":""));
+  lines.push("--------------------");
+  lines.push((lang==="bn"?"নাম: ":"Name: ")+name);
+  lines.push((lang==="bn"?"মোবাইল: ":"Mobile: ")+mobile);
+  lines.push((lang==="bn"?"ঠিকানা: ":"Address: ")+address);
+  if(note) lines.push((lang==="bn"?"নোট: ":"Note: ")+note);
+
+  lastOrder={invoice:invoice,total:total,name:name};
+
+  $("invoiceBox").innerHTML="<b class='inv'>"+invoice+"</b>\n"+
+    lines.slice(2).join("\n").replace(/</g,"&lt;");
+  $("waSend").href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(lines.join("\n"));
+
+  cart=[]; renderCart();
+  closeDrawerFn();
+  $("confirmModal").classList.add("show");
+});
+$("confirmClose").addEventListener("click",function(){
+  $("confirmModal").classList.remove("show");
+});
+
+/* ---------- tracking ---------- */
+$("trackBtn").addEventListener("click",function(){
+  var t=T[lang];
+  var inv=$("trackInput").value.trim().toUpperCase();
+  var box=$("trackResult");
+  box.classList.add("show");
+  if(!inv){ box.innerHTML="<p>"+t.trackEmpty+"</p>"; return; }
+  if(lastOrder && inv===lastOrder.invoice){
+    box.innerHTML="<p><b>"+t.trackFound+"</b><br>"+inv+" • "+t.total+" "+money(lastOrder.total)+"</p>"+
+      "<div class='t-steps'>"+
+      "<div class='t-step done'><span class='t-dot'>✓</span><span>"+t.t1+"</span></div>"+
+      "<div class='t-step'><span class='t-dot'>2</span><span>"+t.t2+"</span></div>"+
+      "<div class='t-step'><span class='t-dot'>3</span><span>"+t.t3+"</span></div>"+
+      "<div class='t-step'><span class='t-dot'>4</span><span>"+t.t4+"</span></div></div>";
+  } else {
+    var msg=(lang==="bn"
+      ? "আসসালামু আলাইকুম, আমার অর্ডারের অবস্থা জানতে চাই। ইনভয়েস নম্বর: "+inv
+      : "Hello, I want to check my order status. Invoice: "+inv);
+    box.innerHTML="<p>"+t.trackAsk+"</p>"+
+      "<a class='wa-link' target='_blank' rel='noopener' href='https://wa.me/"+WA_NUMBER+
+      "?text="+encodeURIComponent(msg)+"'>"+t.trackWa+"</a>";
+  }
+});
+$("trackInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter") $("trackBtn").click();
+});
+
+/* init */
+applyLang();
+syncPay();
+</script>
+</body>
+</html>
